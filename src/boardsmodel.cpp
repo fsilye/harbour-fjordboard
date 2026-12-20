@@ -81,7 +81,8 @@ void BoardsModel::accountStateChanged()
         refresh();
     } else if (m_account->state() == Account::LoggedOut) {
         clear();
-        QFile::remove(cachePath());
+        // The boards and every board's lists and cards
+        QDir(QFileInfo(cachePath()).absolutePath()).removeRecursively();
     }
     m_wasLoggedIn = loggedIn;
 }

@@ -1,3 +1,11 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.4-1
+- Open a board: one list at a time, swipe sideways to the next. Turn the
+  phone and three lists are shown side by side.
+- Cards with labels, due date (red when it has passed), attachments,
+  comments and the people on the card. Done cards are struck through.
+- The board shows at once from the last copy on the phone, then it is
+  updated from the server. Update in the pulley menu.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.3.1-1
 - Fix: logging in failed with "Could not keep the app password safe on the
   phone" when an app password from an earlier login was still stored. The

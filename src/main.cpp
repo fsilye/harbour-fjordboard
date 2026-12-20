@@ -13,6 +13,7 @@
 #include "account.h"
 #include "authnetwork.h"
 #include "boardsmodel.h"
+#include "boardmodel.h"
 
 int main(int argc, char *argv[])
 {
@@ -27,7 +28,11 @@ int main(int argc, char *argv[])
                                         QStringLiteral("Use the context property account"));
     qmlRegisterUncreatableType<BoardsModel>("FjordBoard", 1, 0, "BoardsModel",
                                             QStringLiteral("Use the context property boards"));
+    qmlRegisterType<BoardModel>("FjordBoard", 1, 0, "BoardModel");
+    qmlRegisterUncreatableType<CardsModel>("FjordBoard", 1, 0, "CardsModel",
+                                           QStringLiteral("Comes from BoardModel"));
     Account account;
+    BoardModel::setAccount(&account);
     BoardsModel boards(&account);
     // Avatars are loaded by QML: with the account's login, only for its server
     AuthNetworkFactory networkFactory;

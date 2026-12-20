@@ -11,6 +11,9 @@ ListItem {
 
     contentHeight: Theme.itemSizeMedium
 
+    onClicked: pageStack.push(Qt.resolvedUrl("BoardPage.qml"),
+                              { boardId: boardId, boardTitle: title, boardColor: boardColor })
+
     // Archived boards are dimmed
     readonly property color mainColor: archived ? Theme.secondaryColor
                                                 : (highlighted ? Theme.highlightColor : Theme.primaryColor)

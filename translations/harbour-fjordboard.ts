@@ -132,7 +132,7 @@
 <context>
     <name>BoardItem</name>
     <message numerus="yes">
-        <location filename="../qml/pages/BoardItem.qml" line="22"/>
+        <location filename="../qml/pages/BoardItem.qml" line="25"/>
         <source>%n card(s)</source>
         <extracomment>Number of cards on a board</extracomment>
         <translation>
@@ -141,19 +141,80 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardItem.qml" line="26"/>
+        <location filename="../qml/pages/BoardItem.qml" line="29"/>
         <source>shared with %1</source>
         <extracomment>The board is shared with one user, group or team. %1 is its name</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/BoardItem.qml" line="29"/>
+        <location filename="../qml/pages/BoardItem.qml" line="32"/>
         <source>shared with %n</source>
         <extracomment>The board is shared with several users, groups or teams</extracomment>
         <translation>
             <numerusform>shared with %n</numerusform>
             <numerusform>shared with %n</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>BoardPage</name>
+    <message>
+        <location filename="../qml/pages/BoardPage.qml" line="74"/>
+        <location filename="../qml/pages/BoardPage.qml" line="179"/>
+        <source>Update</source>
+        <extracomment>Pulley menu of a board: fetch the board again</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardPage.qml" line="128"/>
+        <source>%1 of %2 lists</source>
+        <extracomment>Under the list&apos;s name: &quot;2 of 4 lists · 5 cards&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/BoardPage.qml" line="130"/>
+        <source>%n card(s)</source>
+        <extracomment>Number of cards in a list</extracomment>
+        <translation>
+            <numerusform>%n card</numerusform>
+            <numerusform>%n cards</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardPage.qml" line="145"/>
+        <source>Could not update, showing the board from last time.</source>
+        <extracomment>Shown above the cards from last time when updating failed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardPage.qml" line="161"/>
+        <source>No cards</source>
+        <extracomment>A list without cards</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardPage.qml" line="194"/>
+        <source>Could not fetch the board</source>
+        <extracomment>Fetching a board failed and there is no copy from last time</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardPage.qml" line="196"/>
+        <source>No lists on this board</source>
+        <extracomment>A board without lists</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardPage.qml" line="199"/>
+        <source>No connection to the server: %1</source>
+        <extracomment>%1 is the network&apos;s own error text</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardPage.qml" line="202"/>
+        <source>The server answered with an error (%1). Pull down to try again.</source>
+        <extracomment>%1 is the HTTP status</extracomment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -252,6 +313,42 @@
         <location filename="../qml/pages/BoardsPage.qml" line="122"/>
         <source>Pull down to log in to your Nextcloud server</source>
         <extracomment>Hint when not logged in</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CardItem</name>
+    <message>
+        <location filename="../qml/pages/CardItem.qml" line="27"/>
+        <source>d MMM</source>
+        <extracomment>Short date of a due date, Qt format: 20 Jan</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardItem.qml" line="33"/>
+        <source>overdue</source>
+        <extracomment>Due date earlier today that has passed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/CardItem.qml" line="36"/>
+        <source>overdue %n d</source>
+        <extracomment>Due date passed %n days ago; &quot;d&quot; is short for days</extracomment>
+        <translation>
+            <numerusform>overdue %n d</numerusform>
+            <numerusform>overdue %n d</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardItem.qml" line="40"/>
+        <source>today</source>
+        <extracomment>Due later today</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardItem.qml" line="44"/>
+        <source>tomorrow</source>
+        <extracomment>Due tomorrow</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>
