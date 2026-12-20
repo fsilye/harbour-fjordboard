@@ -15,4 +15,13 @@ ApplicationWindow {
         target: account
         onOpenBrowser: Qt.openUrlExternally(url)
     }
+
+    // Opening the app again: fetch what has changed, if it has been a while
+    Connections {
+        target: Qt.application
+        onStateChanged: {
+            if (Qt.application.state === Qt.ApplicationActive)
+                sync.syncIfStale()
+        }
+    }
 }

@@ -160,7 +160,7 @@
     <name>BoardPage</name>
     <message>
         <location filename="../qml/pages/BoardPage.qml" line="75"/>
-        <location filename="../qml/pages/BoardPage.qml" line="184"/>
+        <location filename="../qml/pages/BoardPage.qml" line="176"/>
         <source>Update</source>
         <extracomment>Pulley menu of a board: fetch the board again</extracomment>
         <translation type="unfinished"></translation>
@@ -181,37 +181,31 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="146"/>
-        <source>Could not update, showing the board from last time.</source>
-        <extracomment>Shown above the cards from last time when updating failed</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/BoardPage.qml" line="166"/>
+        <location filename="../qml/pages/BoardPage.qml" line="158"/>
         <source>No cards</source>
         <extracomment>A list without cards</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="199"/>
+        <location filename="../qml/pages/BoardPage.qml" line="191"/>
         <source>Could not fetch the board</source>
         <extracomment>Fetching a board failed and there is no copy from last time</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="201"/>
+        <location filename="../qml/pages/BoardPage.qml" line="193"/>
         <source>No lists on this board</source>
         <extracomment>A board without lists</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="204"/>
+        <location filename="../qml/pages/BoardPage.qml" line="196"/>
         <source>No connection to the server: %1</source>
         <extracomment>%1 is the network&apos;s own error text</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="207"/>
+        <location filename="../qml/pages/BoardPage.qml" line="199"/>
         <source>The server answered with an error (%1). Pull down to try again.</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation type="unfinished"></translation>
@@ -250,157 +244,148 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="114"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="103"/>
         <source>Could not fetch the boards</source>
         <extracomment>Fetching the boards failed and there are none from last time</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="117"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="106"/>
         <source>No boards yet</source>
         <extracomment>The user has no boards</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="128"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="117"/>
         <source>No connection to the server: %1</source>
         <extracomment>%1 is the network&apos;s own error text</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="132"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="121"/>
         <source>The server answered with an error (%1). Pull down to try again.</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="135"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="124"/>
         <source>Create a board in Deck on the web. Creating boards here comes in a later version.</source>
         <extracomment>No boards: creating boards in the app comes later (0.9)</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="106"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="95"/>
         <source>Logging out…</source>
         <extracomment>While logging out</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="102"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="91"/>
         <source>Not connected</source>
         <extracomment>The app has no account yet</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="72"/>
-        <source>Could not update, showing the boards from last time.</source>
-        <extracomment>Shown above the boards from the cache when updating failed</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="91"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="80"/>
         <source>Archived</source>
         <extracomment>Section of the boards page with the archived boards</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="110"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="99"/>
         <source>Logging in…</source>
         <extracomment>While logging in</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="122"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="111"/>
         <source>Pull down to log in to your Nextcloud server</source>
         <extracomment>Hint when not logged in</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
-    <name>CardItem</name>
-</context>
-<context>
     <name>CardPage</name>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="94"/>
+        <location filename="../qml/pages/CardPage.qml" line="96"/>
         <source>Open in the browser</source>
         <extracomment>Pulley menu of a card: open the card in the server&apos;s web interface</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="99"/>
+        <location filename="../qml/pages/CardPage.qml" line="101"/>
         <source>Copy link</source>
         <extracomment>Pulley menu of a card: copy the web address of the card</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="104"/>
+        <location filename="../qml/pages/CardPage.qml" line="106"/>
         <source>Update</source>
         <extracomment>Pulley menu of a card: fetch the card again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="117"/>
+        <location filename="../qml/pages/CardPage.qml" line="119"/>
         <source>Card</source>
         <extracomment>Header of the card page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="167"/>
+        <location filename="../qml/pages/CardPage.qml" line="169"/>
         <source>Due</source>
         <extracomment>Card page: the card&apos;s due date</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="189"/>
+        <location filename="../qml/pages/CardPage.qml" line="191"/>
         <source>Assigned</source>
         <extracomment>Card page: the people the card is assigned to</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="228"/>
+        <location filename="../qml/pages/CardPage.qml" line="230"/>
         <source>Done</source>
         <extracomment>Card page: the card is marked as done</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="256"/>
+        <location filename="../qml/pages/CardPage.qml" line="258"/>
         <source>No connection to the server: %1</source>
         <extracomment>%1 is the network&apos;s own error text</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="258"/>
+        <location filename="../qml/pages/CardPage.qml" line="260"/>
         <source>The server answered with an error (%1). Pull down to try again.</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="265"/>
+        <location filename="../qml/pages/CardPage.qml" line="267"/>
         <source>Description</source>
         <extracomment>Card page: section with the card&apos;s description</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="291"/>
+        <location filename="../qml/pages/CardPage.qml" line="293"/>
         <source>Attachments (%1)</source>
         <extracomment>Card page: section with the attachments. %1 is how many</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="366"/>
+        <location filename="../qml/pages/CardPage.qml" line="368"/>
         <source>Downloading</source>
         <extracomment>Downloading an attachment to open it</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="380"/>
+        <location filename="../qml/pages/CardPage.qml" line="382"/>
         <source>Tap to save in Downloads and open.</source>
         <extracomment>Under the attachments</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardPage.qml" line="387"/>
+        <location filename="../qml/pages/CardPage.qml" line="389"/>
         <source>Comments (%1)</source>
         <extracomment>Card page: section with the comments. %1 is how many</extracomment>
         <translation type="unfinished"></translation>
@@ -511,6 +496,39 @@
         <location filename="../qml/pages/LoginPage.qml" line="114"/>
         <source>Cancel</source>
         <extracomment>Stops logging in</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SyncStatus</name>
+    <message>
+        <location filename="../qml/pages/SyncStatus.qml" line="32"/>
+        <source>Updated %1</source>
+        <extracomment>When the boards were last fetched from the server. %1 is e.g. &quot;5 minutes ago&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncStatus.qml" line="52"/>
+        <source>Offline · %1</source>
+        <extracomment>No network: what is shown is what was stored. %1 is &quot;Updated 5 minutes ago&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncStatus.qml" line="54"/>
+        <source>Offline</source>
+        <extracomment>No network, nothing stored yet</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncStatus.qml" line="58"/>
+        <source>Updating…</source>
+        <extracomment>Fetching changes from the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SyncStatus.qml" line="62"/>
+        <source>Could not update (%1)</source>
+        <extracomment>The server answered with an error. %1 is the HTTP status</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>

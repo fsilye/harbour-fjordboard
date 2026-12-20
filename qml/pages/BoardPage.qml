@@ -134,16 +134,8 @@ Page {
                     }
                 }
 
-                Label {
-                    x: Theme.horizontalPageMargin
-                    width: parent.width - 2 * x
-                    visible: board.error !== BoardModel.NoError
-                    height: visible ? implicitHeight + Theme.paddingMedium : 0
-                    wrapMode: Text.Wrap
-                    color: Theme.secondaryHighlightColor
-                    font.pixelSize: Theme.fontSizeExtraSmall
-                    //: Shown above the cards from last time when updating failed
-                    text: qsTr("Could not update, showing the board from last time.")
+                SyncStatus {
+                    visible: !page.isLandscape && account.loggedIn && sync.offline
                 }
             }
 

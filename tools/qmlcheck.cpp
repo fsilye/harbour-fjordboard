@@ -15,6 +15,7 @@
 #include "boardsmodel.h"
 #include "boardmodel.h"
 #include "carddetails.h"
+#include "syncengine.h"
 int main(int argc, char **argv) {
     QGuiApplication app(argc, argv);
     qmlRegisterUncreatableType<Account>("FjordBoard", 1, 0, "Account", QStringLiteral("x"));
@@ -22,6 +23,7 @@ int main(int argc, char **argv) {
     qmlRegisterType<BoardModel>("FjordBoard", 1, 0, "BoardModel");
     qmlRegisterUncreatableType<CardsModel>("FjordBoard", 1, 0, "CardsModel", QStringLiteral("x"));
     qmlRegisterType<CardDetails>("FjordBoard", 1, 0, "CardDetails");
+    qmlRegisterUncreatableType<SyncEngine>("FjordBoard", 1, 0, "SyncEngine", QStringLiteral("x"));
     QQmlEngine engine;
     int bad = 0;
     QDirIterator it(QString::fromLatin1(argv[1]), QStringList() << QStringLiteral("*.qml"), QDir::Files, QDirIterator::Subdirectories);

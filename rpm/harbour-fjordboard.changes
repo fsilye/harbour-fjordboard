@@ -1,3 +1,13 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.6-1
+- Boards, lists and cards are kept in a local database on the phone and
+  shown at once, also without network.
+- Only what has changed is fetched: the board list and each board's lists
+  are asked for with their ETag, and the server answers "not modified"
+  when nothing is new. Each request is logged (fjordboard.sync).
+- Shows when the phone is offline and when the boards were last updated.
+  Updates by itself when the network comes back and when the app is
+  opened. Pull down and choose Update to fetch at once.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.5.1-1
 - Fix: lists that have never been moved could come in the wrong order,
   e.g. "Done" first. Lists with the same position are now shown in the

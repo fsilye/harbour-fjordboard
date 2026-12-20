@@ -10,6 +10,8 @@
 - **Icon:** proposal A in `docs/design/icon-proposals.png` (a board with three lists of cards), chosen by the user; drawn by `tools/render-icon.py`.
 - **Toolchain:** Qt 5.6, C++17, Silica, CMake. No `QStringView`, `QRandomGenerator` or `QOverload`. Qt 5.6 can't show Markdown: `qml/js/markdown.js` turns descriptions into blocks (ES5 only). No `Text.topPadding`/`bottomPadding`, no `FontMetrics` with `import QtQuick 2.0`.
 - **Check the QML:** the SDK has no qmllint. `tools/check-qml.sh <empty dir>` compiles every QML file against Qt 5.6, Silica and the app's types; keep `tools/qmlcheck.cpp` in step with `src/main.cpp`.
+- **Tests:** `tools/run-tests.sh <empty dir>` runs `tests/` (the local database) with Qt 5.6 and SQLite in the SDK's i486 target.
+- **Sync:** `SyncEngine` keeps the SQLite `Store` up to date with ETag/If-None-Match (304 when nothing changed); models read only from `Store`. Requests are logged in category `fjordboard.sync`.
 - **Platform:** Sailfish OS 5.0 or newer (`versions.env`), aarch64 and armv7hl.
 - **Versions:** plan stage N is version 0.N, fixes are 0.N.1, 0.N.2. Each updates `Version:` in `rpm/harbour-fjordboard.spec` and adds an entry at the top of `rpm/harbour-fjordboard.changes`.
 - **Texts:** English with `qsTr()` and a `//:` comment for translators; Norwegian Bokmål now, Finnish, Swedish and German later (stage 16). Files in `translations/`, and a `Comment[xx]` line for each language in the `.desktop` file.

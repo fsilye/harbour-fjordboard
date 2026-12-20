@@ -22,7 +22,8 @@ ListItem {
         boardId: boardId, stackId: listId, cardId: cardId,
         boardTitle: boardTitle, stackTitle: listTitle,
         initialTitle: title, initialLabels: labels, initialHasDue: hasDue,
-        initialDue: due, initialDone: done, initialPeople: people
+        initialDue: due, initialDone: done, initialPeople: people,
+        initialDescription: description
     })
 
     readonly property real margin: compact ? Theme.paddingMedium : Theme.horizontalPageMargin

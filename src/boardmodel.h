@@ -9,6 +9,8 @@
 #include <QVariantList>
 #include <QVector>
 
+#include "store.h"
+
 class Account;
 
 // The cards of one list ("stack"), in the server's order
@@ -27,19 +29,11 @@ public:
         DoneRole,         // marked as done (Deck 1.12+)
         AttachmentsRole,
         CommentsRole,
-        PeopleRole        // [{uid, name}]
+        PeopleRole,       // [{uid, name}]
+        DescriptionRole
     };
 
-    struct Card {
-        int id = 0;
-        QString title;
-        QVariantList labels;
-        QDateTime due;
-        bool done = false;
-        int attachments = 0;
-        int comments = 0;
-        QVariantList people;
-    };
+    typedef Store::Card Card;
 
     explicit CardsModel(QObject *parent = nullptr) : QAbstractListModel(parent) {}
 
@@ -56,8 +50,8 @@ private:
     QVector<Card> m_cards;
 };
 
-// One board: its lists, each with its cards. Shown at once from the last
-// copy on the phone, then fetched from the server.
+// One board: its lists, each with its cards, read from the local
+// database. Opening the board asks SyncEngine to bring it up to date.
 class BoardModel : public QAbstractListModel
 {
     Q_OBJECT
@@ -82,19 +76,16 @@ public:
 
     explicit BoardModel(QObject *parent = nullptr);
 
-    // Set once in main(): the account the boards belong to
-    static void setAccount(Account *account);
-
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
     int boardId() const { return m_boardId; }
     void setBoardId(int id);
-    bool loading() const { return m_loading; }
-    bool loaded() const { return m_loaded; }
-    Error error() const { return m_error; }
-    QString errorDetail() const { return m_errorDetail; }
+    bool loading() const;
+    bool loaded() const;
+    Error error() const;
+    QString errorDetail() const;
     int cardCount() const;
 
     Q_INVOKABLE void refresh();
@@ -113,17 +104,10 @@ private:
         CardsModel *cards = nullptr;
     };
 
-    bool parse(const QByteArray &json);
-    void setError(Error error, const QString &detail);
-    QString cachePath() const;
+    void reload();
 
     QVector<Stack> m_stacks;
     int m_boardId = 0;
-    int m_generation = 0;
-    bool m_loading = false;
-    bool m_loaded = false;
-    Error m_error = NoError;
-    QString m_errorDetail;
 };
 
 #endif

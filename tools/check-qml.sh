@@ -13,7 +13,7 @@ cp tools/qmlcheck.cpp "$WORK/"
 chmod -R a+rwX "$WORK"
 docker run --rm -v "$WORK":/home/mersdk/t coderus/sailfishos-platform-sdk:$SAILFISH_SDK bash -c '
 X="sb2 -t SailfishOS-'"$SAILFISH_SDK"'-i486"
-$X -m sdk-install -R zypper --non-interactive in qt5-qtdeclarative-devel qt5-qtnetwork-devel \
+$X -m sdk-install -R zypper --non-interactive in qt5-qtdeclarative-devel qt5-qtnetwork-devel qt5-qtsql-devel \
     libsailfishsecrets-devel sailfishsilica-qt5 >/dev/null 2>&1
 cd ~/t
 for h in app/src/*.h; do
@@ -21,6 +21,6 @@ for h in app/src/*.h; do
 done
 $X g++ -std=c++17 -fPIC -DQT_NO_CAST_FROM_ASCII -Iapp/src $(ls app/src/*.cpp | grep -v main.cpp) \
     moc_*.cpp qmlcheck.cpp -o qmlcheck \
-    $($X pkg-config --cflags --libs Qt5Quick Qt5Qml Qt5Network Qt5DBus Qt5Gui sailfishsecrets)
+    $($X pkg-config --cflags --libs Qt5Quick Qt5Qml Qt5Network Qt5DBus Qt5Gui Qt5Sql sailfishsecrets)
 QT_QPA_PLATFORM=minimal $X ./qmlcheck app/qml 2>&1 | grep -v "^QStandardPaths\|XDG_RUNTIME"
 '

@@ -5,8 +5,9 @@ Nextcloud servers, for Sailfish OS: boards, lists and cards with due dates,
 labels, people, attachments and comments. It is a native Silica app that talks
 to the server through Deck's documented REST API.
 
-**Early work.** Version 0.5 logs in with the server's login page in the browser
-and shows your boards, their cards and each card's details; nothing can be
+**Early work.** Version 0.6 logs in with the server's login page in the browser
+and shows your boards, their cards and each card's details, also offline
+(only changes are fetched); nothing can be
 changed yet. The plan
 (in Norwegian) is in [docs/PLAN.md](docs/PLAN.md), and the mockups are in
 [docs/mockups](docs/mockups).

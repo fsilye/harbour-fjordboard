@@ -15,6 +15,8 @@
 #include "boardsmodel.h"
 #include "boardmodel.h"
 #include "carddetails.h"
+#include "store.h"
+#include "syncengine.h"
 
 int main(int argc, char *argv[])
 {
@@ -33,9 +35,12 @@ int main(int argc, char *argv[])
     qmlRegisterUncreatableType<CardsModel>("FjordBoard", 1, 0, "CardsModel",
                                            QStringLiteral("Comes from BoardModel"));
     qmlRegisterType<CardDetails>("FjordBoard", 1, 0, "CardDetails");
+    qmlRegisterUncreatableType<SyncEngine>("FjordBoard", 1, 0, "SyncEngine",
+                                           QStringLiteral("Use the context property sync"));
     Account account;
-    BoardModel::setAccount(&account);
-    BoardsModel boards(&account);
+    // The local database and keeping it up to date
+    SyncEngine sync(&account);
+    BoardsModel boards(&sync);
     // Avatars are loaded by QML: with the account's login, only for its server
     AuthNetworkFactory networkFactory;
 
@@ -43,8 +48,11 @@ int main(int argc, char *argv[])
     view->engine()->setNetworkAccessManagerFactory(&networkFactory);
     view->rootContext()->setContextProperty(QStringLiteral("account"), &account);
     view->rootContext()->setContextProperty(QStringLiteral("boards"), &boards);
+    view->rootContext()->setContextProperty(QStringLiteral("sync"), &sync);
     view->rootContext()->setContextProperty(QStringLiteral("appVersion"), QStringLiteral(APP_VERSION));
     view->setSource(SailfishApp::pathToMainQml());
     view->show();
-    return app->exec();
+    const int result = app->exec();
+    Store::instance().close();
+    return result;
 }

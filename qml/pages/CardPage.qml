@@ -27,6 +27,7 @@ Page {
     property var initialDue
     property bool initialDone
     property var initialPeople: []
+    property string initialDescription
 
     allowedOrientations: Orientation.All
 
@@ -37,7 +38,8 @@ Page {
     readonly property bool cardDone: card.loaded ? card.done : initialDone
     readonly property var cardPeople: card.loaded ? card.people : initialPeople
     readonly property var dueInfo: cardHasDue ? Dates.due(cardDue, cardDone, true) : null
-    readonly property var descriptionBlocks: Markdown.blocks(card.description)
+    readonly property string cardDescription: card.loaded ? card.description : initialDescription
+    readonly property var descriptionBlocks: Markdown.blocks(cardDescription)
     readonly property string richStyle: "<style>a:link { color: " + Theme.highlightColor + "; }"
                                         + " pre, code { font-family: monospace; }</style>"
 
@@ -260,7 +262,7 @@ Page {
 
             // ---- Description ----
             SectionHeader {
-                visible: card.description.trim() !== ""
+                visible: page.cardDescription.trim() !== ""
                 //: Card page: section with the card's description
                 text: qsTr("Description")
             }
@@ -281,7 +283,7 @@ Page {
                 anchors.horizontalCenter: parent.horizontalCenter
                 size: BusyIndicatorSize.Medium
                 running: visible
-                visible: card.loading && !card.loaded
+                visible: card.loading && !card.loaded && page.cardDescription === ""
             }
 
             // ---- Attachments ----

@@ -5,16 +5,15 @@
 #define FJORDBOARD_BOARDSMODEL_H
 
 #include <QAbstractListModel>
-#include <QJsonObject>
-#include <QVariantList>
 #include <QVector>
 
-class Account;
+#include "store.h"
 
-// The user's boards (mockup A): colour, title, number of cards, who the
-// board is shared with, archived boards last. The list is kept in a cache
-// file, so it shows at once when the app starts and is then updated from
-// the server.
+class SyncEngine;
+
+// The user's boards (mockup A), read from the local database: colour,
+// title, number of cards, who the board is shared with, archived boards
+// last. SyncEngine updates the database; this model follows it.
 class BoardsModel : public QAbstractListModel
 {
     Q_OBJECT
@@ -39,16 +38,16 @@ public:
         PeopleRole       // [{uid, name}] for the avatars, at most three
     };
 
-    explicit BoardsModel(Account *account, QObject *parent = nullptr);
+    explicit BoardsModel(SyncEngine *sync, QObject *parent = nullptr);
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    bool loading() const { return m_pending > 0; }
-    bool loaded() const { return m_loaded; }
-    Error error() const { return m_error; }
-    QString errorDetail() const { return m_errorDetail; }
+    bool loading() const;
+    bool loaded() const;
+    Error error() const;
+    QString errorDetail() const;
 
     Q_INVOKABLE void refresh();
 
@@ -58,36 +57,10 @@ signals:
     void countChanged();
 
 private:
-    struct Board {
-        int id = 0;
-        QString title;
-        QString color;
-        bool archived = false;
-        int cardCount = -1;
-        int shareCount = 0;
-        QString shareName;
-        QVariantList people;
-    };
+    void reload();
 
-    void accountStateChanged();
-    void setBoards(const QVector<Board> &boards);
-    void parseBoards(const QByteArray &json);
-    void countCards(int boardId);
-    void setError(Error error, const QString &detail);
-    void done();
-    void clear();
-    QString cachePath() const;
-    void loadCache();
-    void saveCache() const;
-
-    Account *m_account;
-    QVector<Board> m_boards;
-    int m_pending = 0;
-    int m_generation = 0;
-    bool m_loaded = false;
-    bool m_wasLoggedIn = false;
-    Error m_error = NoError;
-    QString m_errorDetail;
+    SyncEngine *m_sync;
+    QVector<Store::Board> m_boards;
 };
 
 #endif

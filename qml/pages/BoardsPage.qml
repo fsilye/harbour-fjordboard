@@ -61,18 +61,7 @@ Page {
 
             ErrorText {}
 
-            Label {
-                x: Theme.horizontalPageMargin
-                width: parent.width - 2 * x
-                visible: boards.error !== BoardsModel.NoError && boards.count > 0
-                wrapMode: Text.Wrap
-                color: Theme.secondaryHighlightColor
-                font.pixelSize: Theme.fontSizeExtraSmall
-                //: Shown above the boards from the cache when updating failed
-                text: qsTr("Could not update, showing the boards from last time.")
-                // Qt 5.6 has no padding on Text
-                height: visible ? implicitHeight + Theme.paddingMedium : 0
-            }
+            SyncStatus {}
         }
 
         delegate: BoardItem {}
