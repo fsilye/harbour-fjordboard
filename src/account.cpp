@@ -160,6 +160,7 @@ void Account::restore()
     m_secrets->load([this](bool ok, const QByteArray &data, const QString &error) {
         if (!ok || data.isEmpty()) {
             // The settings survived but the password did not (restored backup, reset)
+            m_secrets->remove([](bool, const QString &) {});
             forget();
             fail(SecretsError, error);
             setState(LoggedOut);

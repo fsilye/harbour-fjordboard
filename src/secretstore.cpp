@@ -83,16 +83,20 @@ void SecretStore::store(const QByteArray &data, Done done)
             done(false, error);
             return;
         }
-        Secret secret(identifier());
-        secret.setData(data);
-        StoreSecretRequest *request = new StoreSecretRequest(this);
-        request->setManager(m_manager);
-        request->setSecretStorageType(StoreSecretRequest::CollectionSecret);
-        request->setUserInteractionMode(SecretManager::PreventInteraction);
-        request->setSecret(secret);
-        watch(request, [request, done]() {
-            const Result result = request->result();
-            done(result.code() == Result::Succeeded, describe(result));
+        // Secrets cannot overwrite: remove a password left from an earlier
+        // login first (whether there was one or not does not matter)
+        remove([this, data, done](bool, const QString &) {
+            Secret secret(identifier());
+            secret.setData(data);
+            StoreSecretRequest *request = new StoreSecretRequest(this);
+            request->setManager(m_manager);
+            request->setSecretStorageType(StoreSecretRequest::CollectionSecret);
+            request->setUserInteractionMode(SecretManager::PreventInteraction);
+            request->setSecret(secret);
+            watch(request, [request, done]() {
+                const Result result = request->result();
+                done(result.code() == Result::Succeeded, describe(result));
+            });
         });
     });
 }

@@ -1,3 +1,8 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.3.1-1
+- Fix: logging in failed with "Could not keep the app password safe on the
+  phone" when an app password from an earlier login was still stored. The
+  old one is now removed first.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.3-1
 - The boards page: each board with its colour, number of cards, who it is
   shared with and their pictures. Archived boards in their own section.

@@ -4,7 +4,7 @@
 Name:       harbour-fjordboard
 
 Summary:    Kanban boards from the Deck app on your Nextcloud server
-Version:    0.3
+Version:    0.3.1
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/fsilye/harbour-fjordboard
