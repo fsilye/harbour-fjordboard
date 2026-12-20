@@ -60,6 +60,8 @@ QString normalize(const QString &address)
 }
 }
 
+Account *Account::s_current = nullptr;
+
 Account::Account(QObject *parent)
     : QObject(parent)
     , m_net(new QNetworkAccessManager(this))
@@ -68,7 +70,14 @@ Account::Account(QObject *parent)
     m_pollTimer.setSingleShot(true);
     m_pollTimer.setInterval(PollInterval);
     connect(&m_pollTimer, &QTimer::timeout, this, &Account::poll);
+    s_current = this;
     restore();
+}
+
+Account::~Account()
+{
+    if (s_current == this)
+        s_current = nullptr;
 }
 
 bool Account::busy() const

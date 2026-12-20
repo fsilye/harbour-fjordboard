@@ -3,49 +3,44 @@
 
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import "../js/dates.js" as Dates
 
 // One card in a list (mockup B): labels, title, due date (red when it has
-// passed), attachments, comments and the people on it. Opening a card
-// comes in 0.5.
+// passed), attachments, comments and the people on it. Tap to open it.
 ListItem {
     id: item
 
     property bool compact: false   // landscape: three lists side by side
+    property int boardId
+    property int listId
+    property string boardTitle
+    property string listTitle
 
     contentHeight: box.height + Theme.paddingMedium
+
+    onClicked: pageStack.push(Qt.resolvedUrl("CardPage.qml"), {
+        boardId: boardId, stackId: listId, cardId: cardId,
+        boardTitle: boardTitle, stackTitle: listTitle,
+        initialTitle: title, initialLabels: labels, initialHasDue: hasDue,
+        initialDue: due, initialDone: done, initialPeople: people
+    })
 
     readonly property real margin: compact ? Theme.paddingMedium : Theme.horizontalPageMargin
     readonly property var dueInfo: hasDue ? describeDue(due, done) : null
 
     // {text, color} for the due date
     function describeDue(date, isDone) {
-        var now = new Date()
-        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-        var day = new Date(date.getFullYear(), date.getMonth(), date.getDate())
-        var days = Math.round((day.getTime() - today.getTime()) / 86400000)
-        //: Short date of a due date, Qt format: 20 Jan
-        var dateText = Qt.formatDate(date, qsTr("d MMM"))
-        if (isDone)
-            return { text: dateText, color: Theme.secondaryColor }
-        if (date.getTime() < now.getTime()) {
-            if (days >= 0) {
-                //: Due date earlier today that has passed
-                return { text: qsTr("overdue"), color: Theme.errorColor }
-            }
-            //: Due date passed %n days ago; "d" is short for days
-            return { text: qsTr("overdue %n d", "", -days), color: Theme.errorColor }
+        var info = Dates.due(date, isDone, false)
+        return { text: info.text, color: dueColor(info.kind) }
+    }
+
+    function dueColor(kind) {
+        switch (kind) {
+        case "overdue": return Theme.errorColor
+        case "soon": return Theme.highlightColor
+        case "done": return Theme.secondaryColor
+        default: return Theme.secondaryHighlightColor
         }
-        if (days === 0) {
-            //: Due later today
-            return { text: qsTr("today"), color: Theme.highlightColor }
-        }
-        if (days === 1) {
-            //: Due tomorrow
-            return { text: qsTr("tomorrow"), color: Theme.highlightColor }
-        }
-        if (days < 7)
-            return { text: Qt.formatDate(date, "dddd"), color: Theme.secondaryHighlightColor }
-        return { text: dateText, color: Theme.secondaryHighlightColor }
     }
 
     Rectangle {

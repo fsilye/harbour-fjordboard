@@ -4,7 +4,7 @@
 Name:       harbour-fjordboard
 
 Summary:    Kanban boards from the Deck app on your Nextcloud server
-Version:    0.4
+Version:    0.5
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/fsilye/harbour-fjordboard
@@ -30,7 +30,8 @@ and cards with due dates, labels, people, attachments and comments.
 
 This early version logs in to your server and shows your boards and their
 cards: one list at a time, or three side by side when the phone is turned.
-Opening a card comes in the next version.
+Open a card to read its description, attachments and comments. Changing
+cards comes in a later version.
 
 FjordBoard is not made by or affiliated with Nextcloud GmbH.
 

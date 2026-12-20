@@ -8,11 +8,12 @@
 - **Names:** never "Nextcloud" or "Deck" in the app's name, icon or package. Use them only to say what the app works with, with the line "not made by or affiliated with Nextcloud GmbH".
 - **Look:** as native as possible: Silica components and patterns, the system's icons. No background of our own: the user's Ambience shows.
 - **Icon:** proposal A in `docs/design/icon-proposals.png` (a board with three lists of cards), chosen by the user; drawn by `tools/render-icon.py`.
-- **Toolchain:** Qt 5.6, C++17, Silica, CMake. No `QStringView`, `QRandomGenerator` or `QOverload`. Qt 5.6 can't show Markdown.
+- **Toolchain:** Qt 5.6, C++17, Silica, CMake. No `QStringView`, `QRandomGenerator` or `QOverload`. Qt 5.6 can't show Markdown: `qml/js/markdown.js` turns descriptions into blocks (ES5 only). No `Text.topPadding`/`bottomPadding`, no `FontMetrics` with `import QtQuick 2.0`.
+- **Check the QML:** the SDK has no qmllint. `tools/check-qml.sh <empty dir>` compiles every QML file against Qt 5.6, Silica and the app's types; keep `tools/qmlcheck.cpp` in step with `src/main.cpp`.
 - **Platform:** Sailfish OS 5.0 or newer (`versions.env`), aarch64 and armv7hl.
 - **Versions:** plan stage N is version 0.N, fixes are 0.N.1, 0.N.2. Each updates `Version:` in `rpm/harbour-fjordboard.spec` and adds an entry at the top of `rpm/harbour-fjordboard.changes`.
 - **Texts:** English with `qsTr()` and a `//:` comment for translators; Norwegian Bokmål now, Finnish, Swedish and German later (stage 16). Files in `translations/`, and a `Comment[xx]` line for each language in the `.desktop` file.
-- **Sailjail:** ask only for permissions that are used. The app writes only to its own folders (`io.github.fsilye/harbour-fjordboard`).
+- **Sailjail:** ask only for permissions that are used. The app writes only to its own folders (`io.github.fsilye/harbour-fjordboard`), and attachments the user opens to Downloads.
 - **Git:** commit locally; the user pushes (GitHub Desktop). GitHub Actions builds the RPMs.
 
 ## Layout

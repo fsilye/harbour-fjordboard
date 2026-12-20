@@ -68,6 +68,10 @@ public:
     Q_ENUM(Error)
 
     explicit Account(QObject *parent = nullptr);
+    ~Account();
+
+    // The app's one account, for the models QML creates
+    static Account *current() { return s_current; }
 
     State state() const { return m_state; }
     bool loggedIn() const { return m_state == LoggedIn; }
@@ -102,6 +106,7 @@ signals:
     void openBrowser(const QString &url);
 
 private:
+    static Account *s_current;
     void restore();
     void setState(State state);
     void fail(Error error, const QString &detail = QString());

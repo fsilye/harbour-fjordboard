@@ -29,6 +29,8 @@ add_executable(harbour-fjordboard
     src/boardsmodel.h
     src/boardmodel.cpp
     src/boardmodel.h
+    src/carddetails.cpp
+    src/carddetails.h
 )
 target_include_directories(harbour-fjordboard PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src

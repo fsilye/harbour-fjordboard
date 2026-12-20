@@ -159,20 +159,20 @@
 <context>
     <name>BoardPage</name>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="74"/>
-        <location filename="../qml/pages/BoardPage.qml" line="179"/>
+        <location filename="../qml/pages/BoardPage.qml" line="75"/>
+        <location filename="../qml/pages/BoardPage.qml" line="184"/>
         <source>Update</source>
         <extracomment>Pulley menu of a board: fetch the board again</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="128"/>
+        <location filename="../qml/pages/BoardPage.qml" line="129"/>
         <source>%1 of %2 lists</source>
         <extracomment>Under the list&apos;s name: &quot;2 of 4 lists · 5 cards&quot;</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/BoardPage.qml" line="130"/>
+        <location filename="../qml/pages/BoardPage.qml" line="131"/>
         <source>%n card(s)</source>
         <extracomment>Number of cards in a list</extracomment>
         <translation>
@@ -181,37 +181,37 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="145"/>
+        <location filename="../qml/pages/BoardPage.qml" line="146"/>
         <source>Could not update, showing the board from last time.</source>
         <extracomment>Shown above the cards from last time when updating failed</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="161"/>
+        <location filename="../qml/pages/BoardPage.qml" line="166"/>
         <source>No cards</source>
         <extracomment>A list without cards</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="194"/>
+        <location filename="../qml/pages/BoardPage.qml" line="199"/>
         <source>Could not fetch the board</source>
         <extracomment>Fetching a board failed and there is no copy from last time</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="196"/>
+        <location filename="../qml/pages/BoardPage.qml" line="201"/>
         <source>No lists on this board</source>
         <extracomment>A board without lists</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="199"/>
+        <location filename="../qml/pages/BoardPage.qml" line="204"/>
         <source>No connection to the server: %1</source>
         <extracomment>%1 is the network&apos;s own error text</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardPage.qml" line="202"/>
+        <location filename="../qml/pages/BoardPage.qml" line="207"/>
         <source>The server answered with an error (%1). Pull down to try again.</source>
         <extracomment>%1 is the HTTP status</extracomment>
         <translation type="unfinished"></translation>
@@ -318,37 +318,91 @@
 </context>
 <context>
     <name>CardItem</name>
+</context>
+<context>
+    <name>CardPage</name>
     <message>
-        <location filename="../qml/pages/CardItem.qml" line="27"/>
-        <source>d MMM</source>
-        <extracomment>Short date of a due date, Qt format: 20 Jan</extracomment>
+        <location filename="../qml/pages/CardPage.qml" line="94"/>
+        <source>Open in the browser</source>
+        <extracomment>Pulley menu of a card: open the card in the server&apos;s web interface</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardItem.qml" line="33"/>
-        <source>overdue</source>
-        <extracomment>Due date earlier today that has passed</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../qml/pages/CardItem.qml" line="36"/>
-        <source>overdue %n d</source>
-        <extracomment>Due date passed %n days ago; &quot;d&quot; is short for days</extracomment>
-        <translation>
-            <numerusform>overdue %n d</numerusform>
-            <numerusform>overdue %n d</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/CardItem.qml" line="40"/>
-        <source>today</source>
-        <extracomment>Due later today</extracomment>
+        <location filename="../qml/pages/CardPage.qml" line="99"/>
+        <source>Copy link</source>
+        <extracomment>Pulley menu of a card: copy the web address of the card</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/CardItem.qml" line="44"/>
-        <source>tomorrow</source>
-        <extracomment>Due tomorrow</extracomment>
+        <location filename="../qml/pages/CardPage.qml" line="104"/>
+        <source>Update</source>
+        <extracomment>Pulley menu of a card: fetch the card again</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="117"/>
+        <source>Card</source>
+        <extracomment>Header of the card page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="167"/>
+        <source>Due</source>
+        <extracomment>Card page: the card&apos;s due date</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="189"/>
+        <source>Assigned</source>
+        <extracomment>Card page: the people the card is assigned to</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="228"/>
+        <source>Done</source>
+        <extracomment>Card page: the card is marked as done</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="256"/>
+        <source>No connection to the server: %1</source>
+        <extracomment>%1 is the network&apos;s own error text</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="258"/>
+        <source>The server answered with an error (%1). Pull down to try again.</source>
+        <extracomment>%1 is the HTTP status</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="265"/>
+        <source>Description</source>
+        <extracomment>Card page: section with the card&apos;s description</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="291"/>
+        <source>Attachments (%1)</source>
+        <extracomment>Card page: section with the attachments. %1 is how many</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="366"/>
+        <source>Downloading</source>
+        <extracomment>Downloading an attachment to open it</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="380"/>
+        <source>Tap to save in Downloads and open.</source>
+        <extracomment>Under the attachments</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/CardPage.qml" line="387"/>
+        <source>Comments (%1)</source>
+        <extracomment>Card page: section with the comments. %1 is how many</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -457,6 +511,48 @@
         <location filename="../qml/pages/LoginPage.qml" line="114"/>
         <source>Cancel</source>
         <extracomment>Stops logging in</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>dates</name>
+    <message>
+        <location filename="../qml/js/dates.js" line="16"/>
+        <source>d MMM</source>
+        <extracomment>Short date of a due date, Qt format: 20 Jan</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/js/dates.js" line="19"/>
+        <source>d MMM yyyy</source>
+        <extracomment>Short date of a due date in another year, Qt format: 20 Jan 2027</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/js/dates.js" line="26"/>
+        <source>overdue</source>
+        <extracomment>Due date earlier today that has passed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/js/dates.js" line="29"/>
+        <source>overdue %n d</source>
+        <extracomment>Due date passed %n days ago; &quot;d&quot; is short for days</extracomment>
+        <translation>
+            <numerusform>overdue %n d</numerusform>
+            <numerusform>overdue %n d</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/js/dates.js" line="33"/>
+        <source>today</source>
+        <extracomment>Due later today</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/js/dates.js" line="37"/>
+        <source>tomorrow</source>
+        <extracomment>Due tomorrow</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>

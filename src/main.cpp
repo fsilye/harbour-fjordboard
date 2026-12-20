@@ -14,6 +14,7 @@
 #include "authnetwork.h"
 #include "boardsmodel.h"
 #include "boardmodel.h"
+#include "carddetails.h"
 
 int main(int argc, char *argv[])
 {
@@ -31,6 +32,7 @@ int main(int argc, char *argv[])
     qmlRegisterType<BoardModel>("FjordBoard", 1, 0, "BoardModel");
     qmlRegisterUncreatableType<CardsModel>("FjordBoard", 1, 0, "CardsModel",
                                            QStringLiteral("Comes from BoardModel"));
+    qmlRegisterType<CardDetails>("FjordBoard", 1, 0, "CardDetails");
     Account account;
     BoardModel::setAccount(&account);
     BoardsModel boards(&account);

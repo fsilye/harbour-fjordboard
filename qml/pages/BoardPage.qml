@@ -59,6 +59,7 @@ Page {
             id: cardList
 
             readonly property int stackIndex: index
+            readonly property int listId: stackId
             readonly property string stackTitle: title
             readonly property int stackCards: cardCount
 
@@ -148,6 +149,10 @@ Page {
 
             delegate: CardItem {
                 compact: page.columns > 1
+                boardId: page.boardId
+                listId: cardList.listId
+                boardTitle: page.boardTitle
+                listTitle: cardList.stackTitle
             }
 
             footer: Item {

@@ -13,4 +13,4 @@ Comment[nb]=Kanban-tavler fra Deck-appen på Nextcloud-serveren din
 [X-Sailjail]
 OrganizationName=io.github.fsilye
 ApplicationName=harbour-fjordboard
-Permissions=Internet;Secrets
+Permissions=Internet;Secrets;Downloads

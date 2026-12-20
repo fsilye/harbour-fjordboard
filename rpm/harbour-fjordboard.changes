@@ -1,3 +1,13 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.5-1
+- The card page: title, labels, due date with time, the people on the card
+  and whether it is done.
+- The description in Markdown: headings, bold, italic, lists, links, code,
+  quotes, and checklists with real boxes.
+- Attachments with thumbnails; tap one to save it in Downloads and open it.
+- Comments with pictures, names, time and @mentions.
+- Pulley menu: open the card in the browser, copy its link, update.
+- Sailjail permission Downloads, for the attachments.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.4-1
 - Open a board: one list at a time, swipe sideways to the next. Turn the
   phone and three lists are shown side by side.
