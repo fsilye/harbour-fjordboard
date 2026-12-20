@@ -85,6 +85,33 @@ double order(const QJsonObject &object)
 {
     return object.value(QStringLiteral("order")).toDouble();
 }
+
+int idOf(const QJsonObject &object)
+{
+    return object.value(QStringLiteral("id")).toInt();
+}
+
+// Lists that have never been moved can share the same "order", and the
+// server then returns them in no fixed order. Break ties by id: ids grow,
+// so equal lists come in the order they were made.
+bool stackBefore(const QJsonObject &a, const QJsonObject &b)
+{
+    if (order(a) != order(b))
+        return order(a) < order(b);
+    return idOf(a) < idOf(b);
+}
+
+// Cards: by "order", then when they were made, then by id
+bool cardBefore(const QJsonObject &a, const QJsonObject &b)
+{
+    if (order(a) != order(b))
+        return order(a) < order(b);
+    const double createdA = a.value(QStringLiteral("createdAt")).toDouble();
+    const double createdB = b.value(QStringLiteral("createdAt")).toDouble();
+    if (createdA != createdB)
+        return createdA < createdB;
+    return idOf(a) < idOf(b);
+}
 }
 
 // ---- CardsModel ----
@@ -272,9 +299,7 @@ bool BoardModel::parse(const QByteArray &json)
         if (object.value(QStringLiteral("deletedAt")).toDouble() <= 0)
             stacks.append(object);
     }
-    std::stable_sort(stacks.begin(), stacks.end(), [](const QJsonObject &a, const QJsonObject &b) {
-        return order(a) < order(b);
-    });
+    std::sort(stacks.begin(), stacks.end(), stackBefore);
 
     QVector<int> ids;
     for (const QJsonObject &stack : stacks)
@@ -293,9 +318,7 @@ bool BoardModel::parse(const QByteArray &json)
                     && card.value(QStringLiteral("deletedAt")).toDouble() <= 0)
                 cardObjects.append(card);
         }
-        std::stable_sort(cardObjects.begin(), cardObjects.end(), [](const QJsonObject &a, const QJsonObject &b) {
-            return order(a) < order(b);
-        });
+        std::sort(cardObjects.begin(), cardObjects.end(), cardBefore);
         QVector<CardsModel::Card> cards;
         cards.reserve(cardObjects.size());
         for (const QJsonObject &card : cardObjects)
