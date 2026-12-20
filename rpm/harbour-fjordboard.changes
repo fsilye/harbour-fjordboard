@@ -1,3 +1,10 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.2-1
+- Log in with the server's own login page in the browser (Login Flow v2).
+  The app password is kept in Sailfish Secrets, only FjordBoard can read it.
+- Checks that the server has the Deck app, and says so clearly if not.
+- Account page with the server, the user and the Deck version. Logging out
+  also deletes the app password on the server.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.1-1
 - The app's frame: the boards page (empty until logging in comes in 0.2), an
   About page with the licence, the notices and the source, and a cover.

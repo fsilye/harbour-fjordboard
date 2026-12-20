@@ -61,29 +61,242 @@
     </message>
 </context>
 <context>
+    <name>AccountPage</name>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="28"/>
+        <source>Account</source>
+        <extracomment>Header of the account page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="34"/>
+        <source>Server</source>
+        <extracomment>The address of the user&apos;s server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="39"/>
+        <source>User</source>
+        <extracomment>The user&apos;s id on the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="45"/>
+        <source>Server version</source>
+        <extracomment>Version of the Nextcloud server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="50"/>
+        <source>Deck version</source>
+        <extracomment>Version of the Deck app on the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="55"/>
+        <source>Can create boards</source>
+        <extracomment>Whether this user may create new boards on the server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="57"/>
+        <source>Yes</source>
+        <extracomment>Answer to &quot;Can create boards&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="59"/>
+        <source>No</source>
+        <extracomment>Answer to &quot;Can create boards&quot;</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="70"/>
+        <source>Log out</source>
+        <extracomment>Button on the account page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="72"/>
+        <source>Logging out</source>
+        <extracomment>Remorse timer text before logging out</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AccountPage.qml" line="82"/>
+        <source>Logging out also deletes FjordBoard&apos;s app password on the server.</source>
+        <extracomment>Below the log out button</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>BoardsPage</name>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="21"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="22"/>
         <source>About FjordBoard</source>
         <extracomment>Pulley menu of the boards page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="32"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="28"/>
+        <source>Account</source>
+        <extracomment>Pulley menu of the boards page: server, user, log out</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="35"/>
+        <source>Log in</source>
+        <extracomment>Pulley menu of the boards page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="46"/>
         <source>Boards</source>
         <extracomment>The page with the user&apos;s Deck boards</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="39"/>
-        <source>Not connected</source>
-        <extracomment>The app has no Nextcloud account yet</extracomment>
+        <location filename="../qml/pages/BoardsPage.qml" line="59"/>
+        <source>Logged in as %1</source>
+        <extracomment>%1 is the user&apos;s name on the server</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="41"/>
-        <source>Logging in to your Nextcloud server comes in the next version</source>
-        <extracomment>Version 0.1 cannot log in yet</extracomment>
+        <location filename="../qml/pages/BoardsPage.qml" line="62"/>
+        <source>Logging out…</source>
+        <extracomment>While logging out</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="65"/>
+        <source>Not connected</source>
+        <extracomment>The app has no account yet</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="68"/>
+        <source>Logging in…</source>
+        <extracomment>While logging in</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="75"/>
+        <source>The boards come in the next version</source>
+        <extracomment>Version 0.2 logs in, the boards come in 0.3</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="78"/>
+        <source>Pull down to log in to your Nextcloud server</source>
+        <extracomment>Hint when not logged in</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ErrorText</name>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="20"/>
+        <source>That is not a server address. Write it like cloud.example.org</source>
+        <extracomment>Login error: what the user typed cannot be a server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="23"/>
+        <source>No Nextcloud server answered at this address (%1).</source>
+        <extracomment>Login error: %1 is the HTTP status</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="26"/>
+        <source>Could not reach the server: %1</source>
+        <extracomment>Login error: %1 is the network&apos;s own error text</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="29"/>
+        <source>The login took more than 20 minutes. Try again.</source>
+        <extracomment>Login error: the server keeps a login open for 20 minutes</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="32"/>
+        <source>This server does not have the Deck app. Ask the server&apos;s administrator to install it.</source>
+        <extracomment>The server has no Deck app installed or enabled</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="35"/>
+        <source>FjordBoard&apos;s access was removed on the server. Log in again.</source>
+        <extracomment>The app password was deleted on the server, e.g. under Settings &gt; Security</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="38"/>
+        <source>Could not keep the app password safe on the phone: %1</source>
+        <extracomment>Sailfish Secrets could not store or read the app password. %1 is its error text</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ErrorText.qml" line="41"/>
+        <source>The server answered with an error (%1).</source>
+        <extracomment>Login error: %1 is the HTTP status</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LoginPage</name>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="37"/>
+        <source>Log in</source>
+        <extracomment>Header of the login page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="47"/>
+        <source>FjordBoard opens your server&apos;s login page in the browser. Log in there and grant access. FjordBoard then gets an app password of its own; your password never passes through the app.</source>
+        <extracomment>How logging in works</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="55"/>
+        <source>Server address</source>
+        <extracomment>Text field for the address of the user&apos;s server</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="71"/>
+        <source>Log in in the browser</source>
+        <extracomment>Starts logging in: opens the server&apos;s login page in the browser</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="92"/>
+        <source>Contacting the server…</source>
+        <extracomment>Asking the server for its login page</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="94"/>
+        <source>Log in in the browser and grant access. FjordBoard waits here.</source>
+        <extracomment>The browser is open; the app waits until the user has granted access</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="96"/>
+        <source>Checking the server…</source>
+        <extracomment>Logged in; checking that the server has Deck</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="106"/>
+        <source>Open the browser again</source>
+        <extracomment>Opens the server&apos;s login page again, e.g. if the browser was closed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/LoginPage.qml" line="114"/>
+        <source>Cancel</source>
+        <extracomment>Stops logging in</extracomment>
         <translation type="unfinished"></translation>
     </message>
 </context>
