@@ -18,7 +18,7 @@ Sailfish OS 5.0 or newer, and a Nextcloud server with the Deck app.
 
 ## Building
 
-GitHub Actions builds the RPMs (aarch64 and armv7hl) on every push to `main`;
+GitHub Actions builds the RPMs (aarch64 and armv7hl) on every push to `master`;
 they are in the run's artifacts. Pushing a tag `vX.Y` also publishes them as a
 release. The tag must match `Version` in `rpm/harbour-fjordboard.spec`.
 
