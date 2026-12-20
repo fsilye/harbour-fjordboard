@@ -10,11 +10,12 @@
 #include <QElapsedTimer>
 #include <QPointer>
 #include <QJsonObject>
+#include <QNetworkRequest>
 #include <functional>
 
 class QNetworkAccessManager;
 class QNetworkReply;
-class QNetworkRequest;
+
 class SecretStore;
 
 // The one account FjordBoard talks to. Logging in uses the server's
@@ -82,6 +83,10 @@ public:
     QString serverVersion() const { return m_serverVersion; }
     QString deckVersion() const { return m_deckVersion; }
     bool canCreateBoards() const { return m_canCreateBoards; }
+
+    // A request with the account's login, for path on the account's server
+    QNetworkRequest apiRequest(const QString &path) const;
+    QNetworkAccessManager *network() const { return m_net; }
 
     Q_INVOKABLE void login(const QString &address);
     Q_INVOKABLE void cancel();

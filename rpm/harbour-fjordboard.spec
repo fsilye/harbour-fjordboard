@@ -4,7 +4,7 @@
 Name:       harbour-fjordboard
 
 Summary:    Kanban boards from the Deck app on your Nextcloud server
-Version:    0.2
+Version:    0.3
 Release:    1
 License:    GPL-3.0-or-later
 URL:        https://github.com/fsilye/harbour-fjordboard
@@ -28,8 +28,9 @@ BuildRequires:  cmake
 FjordBoard is a client for the Deck app on Nextcloud servers: boards, lists
 and cards with due dates, labels, people, attachments and comments.
 
-This early version logs in to your server and checks that it has Deck.
-The boards come in the next version.
+This early version logs in to your server and shows your boards: colour,
+number of cards and who each board is shared with. Opening a board comes
+in the next version.
 
 FjordBoard is not made by or affiliated with Nextcloud GmbH.
 

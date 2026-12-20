@@ -23,6 +23,10 @@ add_executable(harbour-fjordboard
     src/account.h
     src/secretstore.cpp
     src/secretstore.h
+    src/authnetwork.cpp
+    src/authnetwork.h
+    src/boardsmodel.cpp
+    src/boardsmodel.h
 )
 target_include_directories(harbour-fjordboard PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1">
+<TS version="2.1" language="en">
 <context>
     <name>AboutPage</name>
     <message>
@@ -130,63 +130,126 @@
     </message>
 </context>
 <context>
+    <name>BoardItem</name>
+    <message numerus="yes">
+        <location filename="../qml/pages/BoardItem.qml" line="22"/>
+        <source>%n card(s)</source>
+        <extracomment>Number of cards on a board</extracomment>
+        <translation>
+            <numerusform>%n card</numerusform>
+            <numerusform>%n cards</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardItem.qml" line="26"/>
+        <source>shared with %1</source>
+        <extracomment>The board is shared with one user, group or team. %1 is its name</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/BoardItem.qml" line="29"/>
+        <source>shared with %n</source>
+        <extracomment>The board is shared with several users, groups or teams</extracomment>
+        <translation>
+            <numerusform>shared with %n</numerusform>
+            <numerusform>shared with %n</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>BoardsPage</name>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="22"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="29"/>
         <source>About FjordBoard</source>
         <extracomment>Pulley menu of the boards page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="28"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="35"/>
         <source>Account</source>
         <extracomment>Pulley menu of the boards page: server, user, log out</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="35"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="41"/>
         <source>Log in</source>
         <extracomment>Pulley menu of the boards page</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="46"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="48"/>
+        <source>Update</source>
+        <extracomment>Pulley menu of the boards page: fetch the boards again</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="58"/>
         <source>Boards</source>
         <extracomment>The page with the user&apos;s Deck boards</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="59"/>
-        <source>Logged in as %1</source>
-        <extracomment>%1 is the user&apos;s name on the server</extracomment>
+        <location filename="../qml/pages/BoardsPage.qml" line="114"/>
+        <source>Could not fetch the boards</source>
+        <extracomment>Fetching the boards failed and there are none from last time</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="62"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="117"/>
+        <source>No boards yet</source>
+        <extracomment>The user has no boards</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="128"/>
+        <source>No connection to the server: %1</source>
+        <extracomment>%1 is the network&apos;s own error text</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="132"/>
+        <source>The server answered with an error (%1). Pull down to try again.</source>
+        <extracomment>%1 is the HTTP status</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="135"/>
+        <source>Create a board in Deck on the web. Creating boards here comes in a later version.</source>
+        <extracomment>No boards: creating boards in the app comes later (0.9)</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="106"/>
         <source>Logging out…</source>
         <extracomment>While logging out</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="65"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="102"/>
         <source>Not connected</source>
         <extracomment>The app has no account yet</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="68"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="72"/>
+        <source>Could not update, showing the boards from last time.</source>
+        <extracomment>Shown above the boards from the cache when updating failed</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="91"/>
+        <source>Archived</source>
+        <extracomment>Section of the boards page with the archived boards</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/BoardsPage.qml" line="110"/>
         <source>Logging in…</source>
         <extracomment>While logging in</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="75"/>
-        <source>The boards come in the next version</source>
-        <extracomment>Version 0.2 logs in, the boards come in 0.3</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/BoardsPage.qml" line="78"/>
+        <location filename="../qml/pages/BoardsPage.qml" line="122"/>
         <source>Pull down to log in to your Nextcloud server</source>
         <extracomment>Hint when not logged in</extracomment>
         <translation type="unfinished"></translation>

@@ -3,6 +3,7 @@
 
 #include "account.h"
 #include "secretstore.h"
+#include "authnetwork.h"
 
 #include <QJsonDocument>
 #include <QNetworkAccessManager>
@@ -165,6 +166,7 @@ void Account::restore()
             return;
         }
         m_password = QString::fromUtf8(data);
+        AuthNetworkFactory::setCredentials(m_server, m_loginName, m_password);
         setState(LoggedIn);
         // Refresh the Deck version quietly; no network is fine
         check(m_server, m_loginName, m_password, false);
@@ -329,6 +331,7 @@ void Account::check(const QString &server, const QString &loginName, const QStri
         m_server = server;
         m_loginName = loginName;
         m_password = password;
+        AuthNetworkFactory::setCredentials(m_server, m_loginName, m_password);
         m_deckVersion = deckVersion;
         m_canCreateBoards = deck.value(QStringLiteral("canCreateBoards")).toBool(true);
         m_serverVersion = data.value(QStringLiteral("version")).toObject()
@@ -383,6 +386,11 @@ void Account::check(const QString &server, const QString &loginName, const QStri
     });
 }
 
+QNetworkRequest Account::apiRequest(const QString &path) const
+{
+    return authRequest(m_server, path, m_loginName, m_password);
+}
+
 void Account::save()
 {
     QSettings settings;
@@ -408,6 +416,7 @@ void Account::forget()
     m_server.clear();
     m_loginName.clear();
     m_password.clear();
+    AuthNetworkFactory::setCredentials(QString(), QString(), QString());
     m_userId.clear();
     m_displayName.clear();
     m_serverVersion.clear();

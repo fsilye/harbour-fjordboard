@@ -11,6 +11,8 @@
 #include <sailfishapp.h>
 
 #include "account.h"
+#include "authnetwork.h"
+#include "boardsmodel.h"
 
 int main(int argc, char *argv[])
 {
@@ -23,10 +25,17 @@ int main(int argc, char *argv[])
     // Account.LoggedIn etc. in QML; the one account is the context property "account"
     qmlRegisterUncreatableType<Account>("FjordBoard", 1, 0, "Account",
                                         QStringLiteral("Use the context property account"));
+    qmlRegisterUncreatableType<BoardsModel>("FjordBoard", 1, 0, "BoardsModel",
+                                            QStringLiteral("Use the context property boards"));
     Account account;
+    BoardsModel boards(&account);
+    // Avatars are loaded by QML: with the account's login, only for its server
+    AuthNetworkFactory networkFactory;
 
     QScopedPointer<QQuickView> view(SailfishApp::createView());
+    view->engine()->setNetworkAccessManagerFactory(&networkFactory);
     view->rootContext()->setContextProperty(QStringLiteral("account"), &account);
+    view->rootContext()->setContextProperty(QStringLiteral("boards"), &boards);
     view->rootContext()->setContextProperty(QStringLiteral("appVersion"), QStringLiteral(APP_VERSION));
     view->setSource(SailfishApp::pathToMainQml());
     view->show();

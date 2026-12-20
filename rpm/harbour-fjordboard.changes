@@ -1,3 +1,9 @@
+* Sun Dec 20 2026 Frank Paul Silye 0.3-1
+- The boards page: each board with its colour, number of cards, who it is
+  shared with and their pictures. Archived boards in their own section.
+- The boards are kept on the phone and show at once when the app starts,
+  then they are updated from the server. Update in the pulley menu.
+
 * Sun Dec 20 2026 Frank Paul Silye 0.2-1
 - Log in with the server's own login page in the browser (Login Flow v2).
   The app password is kept in Sailfish Secrets, only FjordBoard can read it.
