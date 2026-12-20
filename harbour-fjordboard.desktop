@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Frank Paul Silye
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-fjordboard
+Exec=harbour-fjordboard
+Name=FjordBoard
+Comment=Kanban boards from the Deck app on your Nextcloud server
+Comment[nb]=Kanban-tavler fra Deck-appen på Nextcloud-serveren din
+
+[X-Sailjail]
+OrganizationName=io.github.fsilye
+ApplicationName=harbour-fjordboard

@@ -1,0 +1,21 @@
+FjordBoard
+Copyright (c) 2026 Frank Paul Silye
+
+FjordBoard is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See LICENSE.
+
+FjordBoard is a client for the Deck app on Nextcloud servers. It talks to the
+server only through Deck's documented REST API and Nextcloud's own APIs. It
+contains no code, text, icons or other artwork from Deck, Nextcloud or their
+clients.
+
+FjordBoard is not made by or affiliated with Nextcloud GmbH. "Nextcloud" is a
+trademark of Nextcloud GmbH. "Deck" is used only to say which app on the
+server FjordBoard works with.
+
+Third-party code
+----------------
+
+None yet. Each library added to FjordBoard is listed here with its licence.

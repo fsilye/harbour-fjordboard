@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>FjordBoard</title>
+  <!-- FjordBoard's icon: a board with three lists of cards. GPL-3.0-or-later. -->
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="#1f5f8b"/>
+  <rect x="40" y="52" width="52" height="152" rx="10" fill="#e8eef4"/>
+  <rect x="102" y="52" width="52" height="152" rx="10" fill="#e8eef4"/>
+  <rect x="164" y="52" width="52" height="152" rx="10" fill="#e8eef4"/>
+  <rect x="46" y="60" width="40" height="30" rx="6" fill="#f2a93b"/>
+  <rect x="46" y="96" width="40" height="30" rx="6" fill="#5aa9e6"/>
+  <rect x="46" y="132" width="40" height="30" rx="6" fill="#5aa9e6"/>
+  <rect x="108" y="60" width="40" height="30" rx="6" fill="#e2607a"/>
+  <rect x="108" y="96" width="40" height="30" rx="6" fill="#5aa9e6"/>
+  <rect x="170" y="60" width="40" height="30" rx="6" fill="#4fbf85"/>
+</svg>

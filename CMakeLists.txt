@@ -1,0 +1,44 @@
+# Copyright (c) 2026 Frank Paul Silye
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+cmake_minimum_required(VERSION 3.5)
+project(harbour-fjordboard CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_INCLUDE_CURRENT_DIR ON)
+
+# Passed by the RPM spec (-DAPP_VERSION=%{version})
+set(APP_VERSION "dev" CACHE STRING "Application version shown in the app")
+
+find_package(Qt5 COMPONENTS Core Gui Qml Quick LinguistTools REQUIRED)
+include(FindPkgConfig)
+pkg_search_module(SAILFISH sailfishapp REQUIRED)
+
+add_executable(harbour-fjordboard
+    src/main.cpp
+)
+target_include_directories(harbour-fjordboard PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${SAILFISH_INCLUDE_DIRS}
+)
+target_compile_definitions(harbour-fjordboard PRIVATE
+    APP_VERSION="${APP_VERSION}"
+    QT_NO_CAST_FROM_ASCII
+)
+target_link_libraries(harbour-fjordboard Qt5::Gui Qt5::Qml Qt5::Quick ${SAILFISH_LDFLAGS})
+
+# Translations: translations/harbour-fjordboard-<lang>.ts -> .qm
+file(GLOB TsFiles "translations/*.ts")
+qt5_add_translation(QmFiles ${TsFiles})
+add_custom_target(translations ALL DEPENDS ${QmFiles})
+
+install(TARGETS harbour-fjordboard RUNTIME DESTINATION bin)
+install(DIRECTORY qml DESTINATION share/harbour-fjordboard)
+install(FILES LICENSE NOTICE DESTINATION share/harbour-fjordboard)
+install(FILES ${QmFiles} DESTINATION share/harbour-fjordboard/translations)
+install(FILES harbour-fjordboard.desktop DESTINATION share/applications)
+foreach(size 86x86 108x108 128x128 172x172)
+    install(FILES icons/${size}/harbour-fjordboard.png DESTINATION share/icons/hicolor/${size}/apps)
+endforeach()
